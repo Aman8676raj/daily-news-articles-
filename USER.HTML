@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily News - Premium Media Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-crimson: #DC143C;
+            --dark-maroon: #8B0000;
+            --gradient-start: #667eea;
+            --gradient-end: #764ba2;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            z-index: -1;
+            background: linear-gradient(135deg, 
+                rgba(102, 126, 234, 0.3) 0%, 
+                rgba(118, 75, 162, 0.3) 50%,
+                rgba(220, 20, 60, 0.3) 100%);
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-20px, -20px) rotate(180deg); }
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .nav-links li a:hover::before {
+            left: 0;
+        }
+
+        .nav-links li a:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-crimson) 0%, var(--dark-maroon) 100%);
+            color: white !important;
+            padding: 12px 28px !important;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 25px rgba(220, 20, 60, 0.6);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+
+        .hero-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 80px 60px;
+            margin-bottom: 50px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-section h1 {
+            font-size: 56px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-section p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .question-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: left;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .question-card h3 {
+            font-size: 18px;
+            color: white;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .question-card p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .brand-showcase {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 20px 35px;
+            border-radius: 15px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .brand-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+        }
+
+        .search-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 18px 25px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: white;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .search-box::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-box:focus {
+            border-color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            transform: scale(1.02);
+        }
+
+        .category-filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            justify-content: center;
+        }
+
+        .category-btn {
+            padding: 12px 28px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: linear-gradient(135deg, var(--primary-crimson) 0%, var(--dark-maroon) 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(220, 20, 60, 0.4);
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 35px;
+            margin-bottom: 50px;
+        }
+
+        .article-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .article-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.6) 0%, rgba(118, 75, 162, 0.6) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            font-weight: 800;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .article-content {
+            padding: 25px;
+        }
+
+        .article-category {
+            display: inline-block;
+            padding: 6px 16px;
+            background: linear-gradient(135deg, var(--primary-crimson) 0%, var(--dark-maroon) 100%);
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .article-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .article-excerpt {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .article-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            color: white;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .auth-container {
+            max-width: 500px;
+            margin: 60px auto;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 30px;
+            padding: 50px 45px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .auth-container h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .auth-container p {
+            color: rgba(255, 255, 255, 0.85);
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: white;
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: white;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            transform: scale(1.02);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary-crimson) 0%, var(--dark-maroon) 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(220, 20, 60, 0.6);
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 25px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 14px;
+        }
+
+        .auth-switch a {
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .auth-switch a:hover {
+            color: var(--primary-crimson);
+        }
+
+        .dashboard-header {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-header h2 {
+            font-size: 42px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .dashboard-header p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-value {
+            font-size: 48px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.85);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .quick-action-btn {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 18px;
+            padding: 25px;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .quick-action-btn:hover {
+            background: linear-gradient(135deg, var(--primary-crimson) 0%, var(--dark-maroon) 100%);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(220, 20, 60, 0.4);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            padding: 45px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            animation: slideUp 0.4s ease-out;
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-header h3 {
+            font-size: 32px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .close-modal {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            color: white;
+        }
+
+        .modal-body h4 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .modal-body p {
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-crimson) 0%, var(--dark-maroon) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 42px;
+            font-weight: 800;
+            box-shadow: 0 4px 20px rgba(220, 20, 60, 0.4);
+        }
+
+        .profile-info h3 {
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .profile-info p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 15px;
+        }
+
+        .profile-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .detail-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .detail-item label {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .detail-item p {
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 20px 30px;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            z-index: 3000;
+            animation: slideInRight 0.4s ease-out;
+            display: none;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .notification.show {
+            display: block;
+        }
+
+        .notification.success {
+            border-left: 4px solid #4CAF50;
+        }
+
+        .notification.error {
+            border-left: 4px solid #f44336;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+                gap: 5px;
+            }
+
+            .nav-links li a {
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero-section {
+                padding: 50px 30px;
+            }
+
+            .hero-section h1 {
+                font-size: 38px;
+            }
+
+            .hero-section p {
+                font-size: 16px;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .modal-content {
+                padding: 30px 25px;
+                width: 95%;
+            }
+
+            .modal-header h3 {
+                font-size: 24px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: white;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">Daily News</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('search')">Search Articles</a></li>
+                <li class="guest-only"><a href="#" onclick="showPage('login')">Login</a></li>
+                <li class="guest-only"><a href="#" onclick="showPage('register')">Register</a></li>
+                <li class="guest-only"><a href="#" onclick="showPage('author-login')">Author Login</a></li>
+                <li class="user-only" style="display:none;"><a href="#" onclick="showPage('profile')">Profile</a></li>
+                <li class="user-only" style="display:none;"><a href="#" onclick="logout()">Logout</a></li>
+                <li class="author-only" style="display:none;"><a href="#" onclick="showPage('dashboard')">Dashboard</a></li>
+                <li class="author-only" style="display:none;"><a href="#" onclick="logout()" class="btn-primary">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div id="home" class="page-section active">
+            <div class="hero-section">
+                <h1>Welcome to Daily News</h1>
+                <p>Your premium destination for breaking news, expert analysis, and compelling stories from around the world</p>
+                
+                <div class="question-cards">
+                    <div class="question-card" onclick="showPage('search')">
+                        <h3>🔍 Explore Latest Stories</h3>
+                        <p>Browse through our comprehensive collection of news articles across multiple categories</p>
+                    </div>
+                    <div class="question-card" onclick="showPage('register')">
+                        <h3>✨ Create Account</h3>
+                        <p>Join our community to save articles, follow authors, and get personalized recommendations</p>
+                    </div>
+                    <div class="question-card" onclick="showPage('author-login')">
+                        <h3>✍️ Become Author</h3>
+                        <p>Share your voice with thousands of readers and contribute to our growing platform</p>
+                    </div>
+                </div>
+
+                <div class="brand-showcase">
+                    <div class="brand-item">📰 Breaking News</div>
+                    <div class="brand-item">🌍 Global Coverage</div>
+                    <div class="brand-item">🎯 Expert Analysis</div>
+                    <div class="brand-item">💡 Trending Topics</div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <h2 class="section-title">Featured Articles</h2>
+                <p class="section-subtitle">Discover the most engaging stories handpicked by our editors</p>
+            </div>
+
+            <div class="articles-grid" id="homeArticles"></div>
+        </div>
+
+        <div id="search" class="page-section">
+            <h2 class="section-title">Search Articles</h2>
+            <p class="section-subtitle">Find the stories that matter to you</p>
+
+            <div class="search-container">
+                <input type="text" class="search-box" id="searchBox" placeholder="🔍 Search articles by title, author, or keywords...">
+            </div>
+
+            <div class="category-filters">
+                <button class="category-btn active" onclick="filterCategory('all')">All</button>
+                <button class="category-btn" onclick="filterCategory('business')">Business</button>
+                <button class="category-btn" onclick="filterCategory('sports')">Sports</button>
+                <button class="category-btn" onclick="filterCategory('technology')">Technology</button>
+                <button class="category-btn" onclick="filterCategory('entertainment')">Entertainment</button>
+                <button class="category-btn" onclick="filterCategory('politics')">Politics</button>
+                <button class="category-btn" onclick="filterCategory('education')">Education</button>
+            </div>
+
+            <div class="articles-grid" id="searchResults"></div>
+        </div>
+
+        <div id="login" class="page-section">
+            <div class="auth-container">
+                <h2>Welcome Back</h2>
+                <p>Login to access your personalized news feed</p>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Login</button>
+                </form>
+                <div class="auth-switch">
+                    Don't have an account? <a href="#" onclick="showPage('register')">Register here</a>
+                </div>
+                <div class="auth-switch" style="margin-top: 15px;">
+                    <strong>Test Login:</strong> user@test.com / password123
+                </div>
+            </div>
+        </div>
+
+        <div id="register" class="page-section">
+            <div class="auth-container">
+                <h2>Create Account</h2>
+                <p>Join our community of news enthusiasts</p>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Create a strong password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="Enter your phone number" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Create Account</button>
+                </form>
+                <div class="auth-switch">
+                    Already have an account? <a href="#" onclick="showPage('login')">Login here</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="author-login" class="page-section">
+            <div class="auth-container">
+                <h2>Author Login</h2>
+                <p>Access your author dashboard and manage your articles</p>
+                <form onsubmit="handleAuthorLogin(event)">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="Enter your author email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Login as Author</button>
+                </form>
+                <div class="auth-switch">
+                    Not an author yet? <a href="#" onclick="alert('Please contact admin for author registration')">Apply Now</a>
+                </div>
+                <div class="auth-switch" style="margin-top: 15px;">
+                    <strong>Test Author Login:</strong> author@test.com / password123
+                </div>
+            </div>
+        </div>
+
+        <div id="dashboard" class="page-section">
+            <div class="dashboard-header">
+                <h2>Author Dashboard</h2>
+                <p>Welcome back, <strong id="authorName">John Doe</strong></p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">42</div>
+                    <div class="stat-label">Total Articles</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">1.2K</div>
+                    <div class="stat-label">Followers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">15.8K</div>
+                    <div class="stat-label">Total Views</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">4.8</div>
+                    <div class="stat-label">Avg Rating</div>
+                </div>
+            </div>
+
+            <h3 class="section-title" style="font-size: 32px; margin-bottom: 25px;">Quick Actions</h3>
+            <div class="quick-actions">
+                <div class="quick-action-btn" onclick="openModal('createArticle')">
+                    ✍️ Write New Article
+                </div>
+                <div class="quick-action-btn" onclick="openModal('manageArticles')">
+                    📝 Manage Articles
+                </div>
+                <div class="quick-action-btn" onclick="openModal('analytics')">
+                    📊 View Analytics
+                </div>
+                <div class="quick-action-btn" onclick="openModal('notifications')">
+                    🔔 Notifications (5)
+                </div>
+                <div class="quick-action-btn" onclick="openModal('collaboration')">
+                    🤝 Collaborations
+                </div>
+                <div class="quick-action-btn" onclick="showPage('profile')">
+                    👤 Edit Profile
+                </div>
+            </div>
+
+            <h3 class="section-title" style="font-size: 32px; margin-bottom: 25px; margin-top: 50px;">Your Articles</h3>
+            <div class="articles-grid" id="authorArticles"></div>
+        </div>
+
+        <div id="profile" class="page-section">
+            <h2 class="section-title">My Profile</h2>
+            <p class="section-subtitle">Manage your account information</p>
+
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">JD</div>
+                    <div class="profile-info">
+                        <h3>John Doe</h3>
+                        <p>Member since January 2024</p>
+                    </div>
+                </div>
+
+                <div class="profile-details">
+                    <div class="detail-item">
+                        <label>Email</label>
+                        <p>john.doe@example.com</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Phone</label>
+                        <p>+91 98765 43210</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Location</label>
+                        <p>Mumbai, India</p>
+                    </div>
+                    <div class="detail-item">
+                        <label>Saved Articles</label>
+                        <p>28 Articles</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="max-width: 600px; margin: 0 auto;">
+                <h3 class="section-title" style="font-size: 28px; margin-bottom: 25px;">Edit Profile</h3>
+                <form onsubmit="handleProfileUpdate(event)" style="background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 25px; padding: 40px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" value="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" value="john.doe@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" value="+91 98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Bio</label>
+                        <textarea rows="4" placeholder="Tell us about yourself..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Update Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Article Details</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script>
+        const articles = [
+            {
+                id: 1,
+                title: "Tech Giants Announce Revolutionary AI Partnership",
+                category: "technology",
+                author: "Sarah Johnson",
+                date: "Nov 12, 2025",
+                excerpt: "Major technology companies have joined forces to develop next-generation artificial intelligence solutions that could reshape the industry...",
+                content: "In a groundbreaking announcement, leading tech giants have revealed a historic partnership focused on advancing AI technology. This collaboration brings together expertise from multiple sectors to create innovative solutions that promise to transform how we interact with technology in our daily lives."
+            },
+            {
+                id: 2,
+                title: "Global Markets Rally on Economic Recovery Signs",
+                category: "business",
+                author: "Michael Chen",
+                date: "Nov 11, 2025",
+                excerpt: "Stock markets worldwide show positive momentum as economic indicators suggest strong recovery across major economies...",
+                content: "Financial markets across the globe are experiencing a significant surge as key economic indicators point toward a robust recovery. Investors are responding positively to recent data showing improved consumer spending and industrial production."
+            },
+            {
+                id: 3,
+                title: "Championship Finals Set Record Viewership Numbers",
+                category: "sports",
+                author: "Emily Rodriguez",
+                date: "Nov 10, 2025",
+                excerpt: "The highly anticipated championship match breaks all previous viewing records with millions tuning in worldwide...",
+                content: "Sports fans worldwide united to witness an extraordinary championship final that shattered viewership records. The thrilling match kept audiences on the edge of their seats with unprecedented moments of athletic excellence and dramatic turns."
+            },
+            {
+                id: 4,
+                title: "New Education Initiative Transforms Learning Methods",
+                category: "education",
+                author: "Dr. James Wilson",
+                date: "Nov 9, 2025",
+                excerpt: "Revolutionary teaching approaches are being implemented in schools, focusing on personalized learning and technology integration...",
+                content: "Education systems are undergoing a major transformation with the introduction of innovative teaching methodologies. These new approaches combine technology with personalized learning strategies to enhance student engagement and academic outcomes."
+            },
+            {
+                id: 5,
+                title: "Award-Winning Film Breaks Box Office Records",
+                category: "entertainment",
+                author: "Lisa Anderson",
+                date: "Nov 8, 2025",
+                excerpt: "The latest blockbuster exceeds all expectations, becoming the highest-grossing film of the year in just two weeks...",
+                content: "Cinema history is being made as the year's most anticipated film continues its spectacular run at the box office. Audiences and critics alike have praised the movie for its compelling storytelling and breathtaking visual effects."
+            },
+            {
+                id: 6,
+                title: "Historic Political Summit Reaches Landmark Agreement",
+                category: "politics",
+                author: "Robert Thompson",
+                date: "Nov 7, 2025",
+                excerpt: "World leaders convene for critical discussions resulting in unprecedented international cooperation agreements...",
+                content: "A historic political summit has concluded with leaders from around the world reaching a landmark agreement on key global issues. This unprecedented level of international cooperation marks a significant step forward in addressing shared challenges."
+            }
+        ];
+
+        let currentUser = null;
+        let currentAuthor = null;
+        let currentFilter = 'all';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            displayArticles('homeArticles', articles.slice(0, 3));
+            displayArticles('searchResults', articles);
+            displayArticles('authorArticles', articles.slice(0, 2));
+            
+            document.getElementById('searchBox').addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const filtered = articles.filter(article => 
+                    article.title.toLowerCase().includes(searchTerm) ||
+                    article.author.toLowerCase().includes(searchTerm) ||
+                    article.category.toLowerCase().includes(searchTerm)
+                );
+                displayArticles('searchResults', filtered);
+            });
+        });
+
+        function displayArticles(containerId, articlesData) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            container.innerHTML = articlesData.map(article => `
+                <div class="article-card" onclick="openArticle(${article.id})">
+                    <div class="article-image">${article.category[0].toUpperCase()}</div>
+                    <div class="article-content">
+                        <span class="article-category">${article.category}</span>
+                        <h3 class="article-title">${article.title}</h3>
+                        <div class="article-meta">
+                            <span>👤 ${article.author}</span>
+                            <span>📅 ${article.date}</span>
+                        </div>
+                        <p class="article-excerpt">${article.excerpt}</p>
+                        <div class="article-actions">
+                            <button class="action-btn" onclick="event.stopPropagation(); likeArticle(${article.id})">👍 Like</button>
+                            <button class="action-btn" onclick="event.stopPropagation(); saveArticle(${article.id})">💾 Save</button>
+                            <button class="action-btn" onclick="event.stopPropagation(); shareArticle(${article.id})">🔗 Share</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterCategory(category) {
+            currentFilter = category;
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            const filtered = category === 'all' 
+                ? articles 
+                : articles.filter(article => article.category === category);
+            
+            displayArticles('searchResults', filtered);
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            currentUser = { name: 'John Doe', email: 'user@test.com' };
+            updateNavigation();
+            showNotification('Login successful! Welcome back.', 'success');
+            showPage('home');
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            currentUser = { name: e.target[0].value, email: e.target[1].value };
+            updateNavigation();
+            showNotification('Account created successfully! Welcome to Daily News.', 'success');
+            showPage('home');
+        }
+
+        function handleAuthorLogin(e) {
+            e.preventDefault();
+            currentAuthor = { name: 'John Doe', email: 'author@test.com' };
+            updateNavigation();
+            showNotification('Author login successful! Welcome to your dashboard.', 'success');
+            showPage('dashboard');
+        }
+
+        function logout() {
+            currentUser = null;
+            currentAuthor = null;
+            updateNavigation();
+            showNotification('You have been logged out successfully.', 'success');
+            showPage('home');
+        }
+
+        function updateNavigation() {
+            const guestLinks = document.querySelectorAll('.guest-only');
+            const userLinks = document.querySelectorAll('.user-only');
+            const authorLinks = document.querySelectorAll('.author-only');
+
+            if (currentAuthor) {
+                guestLinks.forEach(link => link.style.display = 'none');
+                userLinks.forEach(link => link.style.display = 'none');
+                authorLinks.forEach(link => link.style.display = 'block');
+                document.getElementById('authorName').textContent = currentAuthor.name;
+            } else if (currentUser) {
+                guestLinks.forEach(link => link.style.display = 'none');
+                userLinks.forEach(link => link.style.display = 'block');
+                authorLinks.forEach(link => link.style.display = 'none');
+            } else {
+                guestLinks.forEach(link => link.style.display = 'block');
+                userLinks.forEach(link => link.style.display = 'none');
+                authorLinks.forEach(link => link.style.display = 'none');
+            }
+        }
+
+        function openArticle(id) {
+            const article = articles.find(a => a.id === id);
+            if (!article) return;
+
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+
+            modalTitle.textContent = article.title;
+            modalBody.innerHTML = `
+                <span class="article-category" style="display: inline-block; margin-bottom: 20px;">${article.category}</span>
+                <div class="article-meta" style="margin-bottom: 25px;">
+                    <span>👤 ${article.author}</span>
+                    <span>📅 ${article.date}</span>
+                </div>
+                <p>${article.content}</p>
+                <div style="margin-top: 30px;">
+                    <h4>About the Author</h4>
+                    <p>${article.author} is a senior journalist with over 10 years of experience covering ${article.category} news. Their work has been featured in numerous prestigious publications worldwide.</p>
+                </div>
+            `;
+
+            openModal();
+        }
+
+        function likeArticle(id) {
+            showNotification('Article liked! ❤️', 'success');
+        }
+
+        function saveArticle(id) {
+            if (!currentUser && !currentAuthor) {
+                showNotification('Please login to save articles', 'error');
+                return;
+            }
+            showNotification('Article saved to your collection! 💾', 'success');
+        }
+
+        function shareArticle(id) {
+            showNotification('Share link copied to clipboard! 🔗', 'success');
+        }
+
+        function openModal(type = null) {
+            const modal = document.getElementById('modal');
+            modal.classList.add('active');
+
+            if (type) {
+                const modalTitle = document.getElementById('modalTitle');
+                const modalBody = document.getElementById('modalBody');
+
+                switch(type) {
+                    case 'createArticle':
+                        modalTitle.textContent = 'Write New Article';
+                        modalBody.innerHTML = `
+                            <form onsubmit="handleCreateArticle(event)" style="color: white;">
+                                <div class="form-group">
+                                    <label>Article Title</label>
+                                    <input type="text" placeholder="Enter article title" required style="width: 100%; padding: 12px; border-radius: 10px; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: white;">
+                                </div>
+                                <div class="form-group">
+                                    <label>Category</label>
+                                    <select required style="width: 100%; padding: 12px; border-radius: 10px; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: white;">
+                                        <option value="business">Business</option>
+                                        <option value="sports">Sports</option>
+                                        <option value="technology">Technology</option>
+                                        <option value="entertainment">Entertainment</option>
+                                        <option value="politics">Politics</option>
+                                        <option value="education">Education</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Content</label>
+                                    <textarea rows="6" placeholder="Write your article content..." required style="width: 100%; padding: 12px; border-radius: 10px; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: white;"></textarea>
+                                </div>
+                                <button type="submit" class="submit-btn">Publish Article</button>
+                            </form>
+                        `;
+                        break;
+                    case 'manageArticles':
+                        modalTitle.textContent = 'Manage Articles';
+                        modalBody.innerHTML = '<p style="color: white;">List of your published articles with edit and delete options would appear here.</p>';
+                        break;
+                    case 'analytics':
+                        modalTitle.textContent = 'Analytics Dashboard';
+                        modalBody.innerHTML = '<p style="color: white;">Detailed analytics including views, engagement rates, and reader demographics would appear here.</p>';
+                        break;
+                    case 'notifications':
+                        modalTitle.textContent = 'Notifications';
+                        modalBody.innerHTML = `
+                            <div style="color: white;">
+                                <p style="margin-bottom: 15px;">🎉 Your article "Tech Giants Partnership" reached 1000 views!</p>
+                                <p style="margin-bottom: 15px;">💬 New comment on your article "Market Rally"</p>
+                                <p style="margin-bottom: 15px;">👥 You gained 10 new followers today</p>
+                                <p style="margin-bottom: 15px;">⭐ Your article was featured on homepage</p>
+                                <p>📊 Weekly analytics report is ready</p>
+                            </div>
+                        `;
+                        break;
+                    case 'collaboration':
+                        modalTitle.textContent = 'Collaboration Requests';
+                        modalBody.innerHTML = '<p style="color: white;">Collaboration invitations and co-authoring requests would appear here.</p>';
+                        break;
+                }
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function handleProfileUpdate(e) {
+            e.preventDefault();
+            showNotification('Profile updated successfully! ✅', 'success');
+        }
+
+        function handleCreateArticle(e) {
+            e.preventDefault();
+            showNotification('Article published successfully! 🎉', 'success');
+            closeModal();
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
